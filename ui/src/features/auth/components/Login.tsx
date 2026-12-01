@@ -47,7 +47,7 @@ const Login = () => {
           {loading ? "Signing in…" : "Sign in"}
         </Button>
       </form>
-      <AuthDivider>New to Dramshop?</AuthDivider>
+      <AuthDivider>New to CASK?</AuthDivider>
       {/* keep "where they came from", so signing up also returns them there */}
       <Link to="/register" state={location.state} className={buttonClasses({ variant: "secondary", className: "w-full" })}>
         Create an account

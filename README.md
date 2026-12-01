@@ -1,4 +1,4 @@
-# Dramshop — whisky e-commerce
+# CASK — whisky e-commerce
 
 A full-stack online whisky shop: browse and filter the catalog, save favorites, review bottles, manage a cart and saved addresses, and pay with Stripe (test mode).
 

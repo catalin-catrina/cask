@@ -79,7 +79,7 @@ function Header() {
           to="/"
           className="ml-1 shrink-0 font-heading text-xl font-medium tracking-[-0.01em] lg:ml-0 lg:text-2xl"
         >
-          Dramshop
+          CASK
         </Link>
 
         <nav aria-label="Main" className="hidden gap-6 text-sm font-semibold lg:flex">
@@ -172,7 +172,7 @@ function Header() {
       {mobileSearch && <Container className="pb-3 lg:hidden">{searchForm(true)}</Container>}
 
       {/* Mobile menu */}
-      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} side="left" title="Dramshop" closeLabel="Close menu">
+      <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} side="left" title="CASK" closeLabel="Close menu">
         <nav aria-label="Menu" className="flex flex-col gap-6 py-4" onClick={(e) => {
           // any link click closes the menu
           if ((e.target as HTMLElement).closest("a")) setMenuOpen(false);

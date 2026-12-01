@@ -86,7 +86,7 @@ function Playground() {
           <Input label="Email" placeholder="you@example.com" />
           <Input
             label="Email"
-            defaultValue="leo@dramshop"
+            defaultValue="leo@cask"
             error="Enter a valid email address"
           />
           <Input label="Username" defaultValue="leo" loading />

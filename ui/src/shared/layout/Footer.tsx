@@ -24,7 +24,7 @@ function Footer() {
     <footer className="border-t border-border py-8 text-sm lg:pb-10 lg:pt-12">
       <Container className="grid grid-cols-2 gap-6 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-8">
         <div className="col-span-2 flex flex-col gap-2 lg:col-span-1">
-          <span className="font-heading text-2xl font-medium tracking-[-0.01em]">Dramshop</span>
+          <span className="font-heading text-2xl font-medium tracking-[-0.01em]">CASK</span>
           <p className="text-muted">Single malts from Speyside and beyond, delivered across the EU.</p>
         </div>
         {columns.map((col) => (

@@ -10,7 +10,7 @@ function CheckoutHeader() {
     <header className="border-b border-border bg-bg">
       <Container className="flex h-14 items-center gap-4 lg:h-18 lg:gap-8">
         <Link to="/" className="shrink-0 font-heading text-xl font-medium tracking-[-0.01em] lg:text-2xl">
-          Dramshop
+          CASK
         </Link>
         <span className="flex items-center gap-2 text-sm font-semibold text-muted">
           <LockIcon className="size-4" />

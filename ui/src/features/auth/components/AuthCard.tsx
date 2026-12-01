@@ -15,7 +15,7 @@ function AuthCard({ title, intro, children }: { title: string; intro: string; ch
   );
 }
 
-/** "——— New to Dramshop? ———" */
+/** "——— New to CASK? ———" */
 export function AuthDivider({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3">
