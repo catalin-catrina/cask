@@ -2,7 +2,7 @@
 
 A full-stack online whisky shop: browse and filter the catalog, save favorites, review bottles, manage a cart and saved addresses, and pay with Stripe (test mode).
 
-**Live demo:** https://REPLACE-ME · **Test card:** `4242 4242 4242 4242`, any future date, any CVC
+**Live demo:** https://cask.catalincatrina.com · **Test card:** `4242 4242 4242 4242`, any future date, any CVC
 
 > The API runs on a free instance that sleeps when idle, so the first request after a quiet spell can take up to a minute.
 
