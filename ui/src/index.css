@@ -118,6 +118,24 @@
       transform: rotate(360deg);
     }
   }
+
+  /* Design 10a–10c: the bottle's liquid rises and falls (animate-wake-fill),
+     and the waking block fades in when it appears (animate-wake-in). */
+  --animate-wake-fill: wake-fill 2800ms cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  @keyframes wake-fill {
+    from {
+      transform: scaleY(0.12);
+    }
+    to {
+      transform: scaleY(0.88);
+    }
+  }
+  --animate-wake-in: wake-in 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  @keyframes wake-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {

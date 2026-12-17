@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Alert, Button, buttonClasses, Checkbox, Input, LabelNote } from "../../../shared/ui";
 import { useAuth } from "../hooks/useAuth";
 import AuthCard, { AuthDivider } from "./AuthCard";
+import DemoAccount from "./DemoAccount";
 
 type Form = { firstName: string; lastName: string; email: string; phone: string; password: string };
 type Errors = Partial<Record<keyof Form | "adult", string>>;
@@ -48,6 +49,8 @@ const Register = () => {
 
   return (
     <AuthCard title="Create an account" intro="One account for orders, favorites and saved addresses.">
+      <DemoAccount />
+      <AuthDivider>Or create your own</AuthDivider>
       {error && (
         <Alert title="We couldn't create your account">
           {error === "Email or phone number already in use"
