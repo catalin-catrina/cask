@@ -10,7 +10,6 @@ import { formatPrice } from "../../../shared/utils/formatPrice";
 import { useGetOrder } from "../../orders/hooks/useOrders";
 import { usePaymentSession } from "../hooks/useCheckout";
 import { getStripeAppearance, stripeFonts } from "../stripeAppearance";
-import CheckoutStepper from "./CheckoutStepper";
 import CheckoutForm from "./CheckoutForm";
 import { CheckoutSkeleton } from "./ShippingPage";
 
@@ -48,9 +47,10 @@ function CheckoutPage() {
 
   return (
     <Container className="pb-20">
-      <CheckoutStepper current={3} />
-
-      <div className="flex max-w-[1120px] flex-col gap-8 pt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
+      {/* No stepper here: the order now holds the cart's items, so "Cart" and
+          "Shipping" would open an empty cart. A step you can't go back to
+          shouldn't look like one. */}
+      <div className="flex max-w-[1120px] flex-col gap-8 pt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
         <div className="flex min-w-0 flex-col gap-8">
           <div className="flex flex-col gap-2">
             <h1 className="text-[30px] leading-9 lg:text-4xl">Payment</h1>

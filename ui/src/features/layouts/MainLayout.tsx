@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+import ServerWakeGate from "../../shared/components/ServerWake";
 import Header from "../../shared/layout/Header";
 import Footer from "../../shared/layout/Footer";
 import CartDrawer from "../cart/components/CartDrawer";
@@ -9,7 +10,9 @@ const MainLayout = () => {
     <div className="flex min-h-dvh flex-col">
       <Header />
       <main className="flex-1">
-        <Outlet />
+        <ServerWakeGate>
+          <Outlet />
+        </ServerWakeGate>
       </main>
       <Footer />
       <CartDrawer />

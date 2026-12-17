@@ -43,6 +43,8 @@ import {
   MdOutlineVisibility,
   MdOutlineVisibilityOff,
   MdPersonOutline,
+  MdRefresh,
+  MdContentCopy,
   MdRemove,
   MdSearch,
   MdStar,
@@ -86,6 +88,8 @@ export const EyeIcon = decorative(MdOutlineVisibility);
 export const EyeOffIcon = decorative(MdOutlineVisibilityOff);
 export const PencilIcon = decorative(MdOutlineEdit);
 export const TrashIcon = decorative(MdOutlineDelete);
+export const RefreshIcon = decorative(MdRefresh);
+export const CopyIcon = decorative(MdContentCopy);
 
 // Status
 export const AlertIcon = decorative(MdErrorOutline);

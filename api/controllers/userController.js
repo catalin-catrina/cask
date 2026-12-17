@@ -3,6 +3,11 @@ const userSchema = require("../validators/userValidator");
 const CustomError = require("../utils/customError");
 const { prisma } = require("../lib/prisma");
 
+// The demo account is shown on the login page for anyone to use, so nobody
+// may change its email or password, or delete it, and lock everyone else out.
+const DEMO_USER_EMAIL = "bob@example.com";
+const isDemoUser = (user) => user.email === DEMO_USER_EMAIL;
+
 exports.getProfile = async (req, res, next) => {
   try {
     const user = await prisma.user.findUnique({
@@ -28,6 +33,10 @@ exports.editUser = async (req, res, next) => {
 
     if (userIdParam !== req.user.id) {
       return next(new CustomError("Operation not permitted", 403));
+    }
+
+    if (isDemoUser(req.user)) {
+      return next(new CustomError("The demo account can't be changed", 403));
     }
 
     const { error, value } = userSchema.validate(req.body);
@@ -64,6 +73,11 @@ exports.deleteUser = async (req, res, next) => {
 
     if (req.user.role !== "admin" && userId !== req.user.id) {
       return next(new CustomError("Operation not permitted", 403));
+    }
+
+    const target = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+    if (target && isDemoUser(target)) {
+      return next(new CustomError("The demo account can't be deleted", 403));
     }
     
     await prisma.user.delete({ where: { id: userId } });

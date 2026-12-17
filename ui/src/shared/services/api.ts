@@ -1,6 +1,7 @@
 import axios from "axios";
 import { getToken, setToken } from "./tokenStore";
 import { refreshToken } from "../../features/auth/services/auth.service";
+import { isServerUnreachable, useServerWakeStore } from "../stores/serverWakeStore";
 
 // Stores the SINGLE active refresh promise (or null if idle)
 let refreshPromise: Promise<string> | null = null;
@@ -9,6 +10,39 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   withCredentials: true,
 });
+
+// Server-wake tracking (see shared/stores/serverWakeStore.ts). Registered
+// before the 401 interceptor below, so it sees every raw answer and failure.
+// Each pass through axios gets a new id, including the 401 retry.
+let nextRequestId = 1;
+type Tracked = { _wakeId?: number };
+
+api.interceptors.request.use((config) => {
+  const id = nextRequestId++;
+  (config as Tracked)._wakeId = id;
+  useServerWakeStore.getState().requestStarted(id);
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => {
+    const id = (response.config as Tracked)._wakeId;
+    if (id) useServerWakeStore.getState().requestEnded(id, "answered");
+    return response;
+  },
+  (error) => {
+    const id = (error.config as Tracked | undefined)?._wakeId;
+    if (id) {
+      const outcome = isServerUnreachable(error)
+        ? "unreachable"
+        : error.code === "ERR_CANCELED"
+          ? "cancelled"
+          : "answered"; // a 4xx/500 is still an answer: the server is up
+      useServerWakeStore.getState().requestEnded(id, outcome);
+    }
+    return Promise.reject(error);
+  },
+);
 
 // Request interceptor — attach token
 api.interceptors.request.use((config) => {

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Alert, Button, buttonClasses, Input } from "../../../shared/ui";
 import { useAuth } from "../hooks/useAuth";
 import AuthCard, { AuthDivider } from "./AuthCard";
+import DemoAccount from "./DemoAccount";
 
 // Designs 9a / 9b. ("Forgot password?" and "Keep me signed in" are post-release.)
 const Login = () => {
@@ -20,6 +21,8 @@ const Login = () => {
 
   return (
     <AuthCard title="Sign in" intro="Track orders, keep your favorites and check out faster.">
+      <DemoAccount />
+      <AuthDivider>Or use your own account</AuthDivider>
       {wrongCredentials && (
         <Alert title="That email and password don't match.">Check for typos and try again.</Alert>
       )}
