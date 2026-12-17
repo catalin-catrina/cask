@@ -17,12 +17,10 @@ exports.login = async (req, res, next) => {
     if (!user) return next(new CustomError("Invalid credentials", 401));
 
     const valid = await bcrypt.compare(password, user.password);
-    if (!valid)
-      return next(new CustomError("Invalid credentials", 401));
+    if (!valid) return next(new CustomError("Invalid credentials", 401));
 
     const payload = {
       id: user.id,
-      name: user.name,
       email: user.email,
       role: user.role,
     };
@@ -55,8 +53,8 @@ exports.login = async (req, res, next) => {
 
     res.status(200).json({
       message: "Login successful",
-      // the JWT payload stays small; the client also gets the phone
-      payload: { ...payload, phone: user.phone },
+      // the JWT payload stays small; the client also gets name and phone
+      payload: { ...payload, name: user.name, phone: user.phone },
       accessToken,
     });
   } catch (err) {
@@ -93,11 +91,24 @@ exports.refreshToken = async (req, res, next) => {
       return next(new CustomError("Refresh token expired or is invalid", 401));
     }
 
-    const payload = jwt.verify(refreshToken, refreshTokenSecret);
+    jwt.verify(refreshToken, refreshTokenSecret); // still rejects a forged or expired token
+
+    // Who the user is NOW, not when they signed in: a demoted or deleted user
+    // must not keep their old role for the 7 days a refresh token lives.
+    const user = await prisma.user.findUnique({
+      where: { id: refreshTokenRecord.userId },
+      select: { id: true, email: true, role: true },
+    });
+    if (!user) {
+      res.clearCookie("refresh_token", { path: "/api/auth" });
+      logger.warn("Token refresh for a user that no longer exists", {
+        ip: req.ip,
+      });
+      return next(new CustomError("Refresh token expired or is invalid", 401));
+    }
 
     // Issue new tokens
-    const { iat, exp, ...userData } = payload;
-
+    const userData = { id: user.id, email: user.email, role: user.role };
     const newAccessToken = jwt.sign(userData, accessTokenSecret, {
       expiresIn: "1h",
     });
@@ -121,7 +132,7 @@ exports.refreshToken = async (req, res, next) => {
     });
 
     logger.info("Token refreshed successfully", {
-      userId: payload.id,
+      userId: userData.id,
       ip: req.ip,
     });
 

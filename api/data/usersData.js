@@ -5,7 +5,7 @@ module.exports = [
     email: "alice@example.com",
     password: "password123",
     phone: "123-456-7890",
-    role: "admin",
+    role: "user",
   },
   {
     id: 2,
